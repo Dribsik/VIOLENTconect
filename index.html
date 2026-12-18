@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f110d">
+  <meta name="description" content="VIOLENT_SHOP — спортивне взуття, одяг та товари для міста й активного відпочинку.">
+  <title>VIOLENT_SHOP — екіпірування для руху</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="app.js?v=3" defer></script>
+<link rel="stylesheet" href="store-refresh.css">
+<script src="showcase.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><div class="announcement-track">БЕЗКОШТОВНА ДОСТАВКА ВІД 2 500 ₴ <span>✳</span> НОВА КОЛЕКЦІЯ ВЖЕ ТУТ <span>✳</span> БРЕНДИ В ОДНОМУ МІСЦІ <span>✳</span> БЕЗКОШТОВНА ДОСТАВКА ВІД 2 500 ₴ <span>✳</span> НОВА КОЛЕКЦІЯ ВЖЕ ТУТ <span>✳</span> БРЕНДИ В ОДНОМУ МІСЦІ <span>✳</span></div></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="VIOLENT SHOP — головна">VIOLENT<span>_</span>SHOP</a>
+    <nav class="main-nav" aria-label="Основна навігація">
+      <a href="#catalog">Каталог</a><a href="#brands">Бренди</a><a href="#delivery">Оплата і доставка</a><a href="#reviews">Відгуки</a><a href="#about">Про магазин</a>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box" aria-label="Пошук товарів"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Знайти товар" autocomplete="off"></label>
+      <button class="fav-open" id="favToggle" type="button" aria-label="Показати обране">♡ <span id="favCount">0</span></button>
+      <button class="account-open" id="accountBtn" type="button" aria-label="Особистий кабінет"><i aria-hidden="true">◉</i> <b id="accountLabel">Кабінет</b></button>
+      <button class="cart-open" id="openCart" type="button" aria-label="Відкрити кошик">Кошик <span id="cartCount">0</span></button>
+    </div>
+  </header>
+  <nav class="mobile-nav" aria-label="Швидка навігація"><a href="#catalog">Каталог</a><a href="#brands">Бренди</a><a href="#delivery">Оплата і доставка</a><a href="#reviews">Відгуки</a><a href="#about">Про нас</a></nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> SPORT · STREET · OUTDOOR</p>
+        <h1>Рухайся<br>по-своєму<span>.</span></h1>
+        <p class="hero-description">Кросівки, одяг та екіпірування для міста, тренувань і великих маршрутів. Nike, adidas, Salomon та інші бренди.</p>
+        <div class="hero-buttons">
+          <a class="button button-lime" href="#catalog">Дивитись каталог <span aria-hidden="true">↗</span></a>
+          <button class="button button-ghost" id="heroAssistant" type="button">✦ Підібрати образ</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="statProducts">54</strong><span>товарів</span></div>
+          <div><strong id="statBrands">18</strong><span>брендів</span></div>
+          <div><strong>24/7</strong><span>онлайн</span></div>
+        </div>
+      </div>
+      <div class="hero-art showcase"><img class="showcase-image" id="showcaseImage" src="nike_air_max_270.png" alt="Nike Air Max 270"><div class="showcase-top"><span class="showcase-tag">FEATURED / 01</span><span class="showcase-index">VS — COLLECTION</span></div><div class="showcase-bottom"><div class="showcase-caption"><small id="showcaseCategory">Footwear · Nike</small><strong id="showcaseName">Nike Air Max 270</strong></div><div class="showcase-controls"><button id="showcasePrev" aria-label="Попередній товар">←</button><button id="showcaseNext" aria-label="Наступний товар">→</button></div></div></div></section>
+
+    <section class="ticker" aria-label="Популярні категорії"><div>ВЗУТТЯ <span>✳</span> ОДЯГ <span>✳</span> АКСЕСУАРИ <span>✳</span> OUTDOOR <span>✳</span> ВЗУТТЯ <span>✳</span> ОДЯГ <span>✳</span> АКСЕСУАРИ <span>✳</span> OUTDOOR <span>✳</span> ВЗУТТЯ <span>✳</span> ОДЯГ <span>✳</span> АКСЕСУАРИ <span>✳</span> OUTDOOR <span>✳</span></div></section>
+
+    <section class="brand-wall" id="brands">
+      <div class="section-heading"><div><p class="eyebrow">ОБИРАЙ БРЕНД</p><h2>Бренди<span>.</span></h2></div><p class="catalog-count">Натисни — і побачиш усі товари бренду</p></div>
+      <div class="brand-tabs" id="brandTabs" role="tablist" aria-label="Вкладки брендів"></div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading"><div><p class="eyebrow" id="catalogEyebrow">ОБИРАЙ СВОЄ</p><h2 id="catalogTitle">Каталог<span>.</span></h2></div><p class="catalog-count" id="resultCount">Товари</p></div>
+      <div class="filter-row">
+        <div class="category-filters" id="categoryFilters" aria-label="Фільтр за категоріями">
+          <button class="filter-chip active" data-category="Все" type="button">Усі товари</button>
+          <button class="filter-chip" data-category="Взуття" type="button">Взуття</button>
+          <button class="filter-chip" data-category="Одяг" type="button">Одяг</button>
+          <button class="filter-chip" data-category="Аксесуари" type="button">Аксесуари</button>
+          <button class="filter-chip" data-category="Outdoor" type="button">Outdoor</button>
+        </div>
+        <label class="sort-control">Сортування<select id="sortSelect" aria-label="Сортування товарів"><option value="featured">Спочатку популярні</option><option value="price-asc">Спочатку дешевші</option><option value="price-desc">Спочатку дорожчі</option></select></label>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <div class="empty-results" id="emptyResults" hidden><strong>Нічого не знайдено</strong><span>Спробуй змінити запит або скинути фільтри.</span><button class="button button-dark" id="resetFilters" type="button">Скинути фільтри</button></div>
+    </section>
+
+    <section class="info-section" id="delivery">
+      <div class="section-heading"><div><p class="eyebrow">ЗРУЧНО ТА ПРОЗОРО</p><h2>Оплата і доставка<span>.</span></h2></div></div>
+      <div class="seg" id="infoTabs" role="tablist">
+        <button type="button" class="active" data-info="pay">Оплата</button>
+        <button type="button" data-info="ship">Доставка</button>
+        <button type="button" data-info="return">Повернення</button>
+      </div>
+      <div class="info-panel" id="info-pay">
+        <div class="info-cards">
+          <div class="info-card"><span class="info-ico">💳</span><h3>Карткою онлайн</h3><p>Visa та Mastercard. Оплата безпечна: дані картки ми не зберігаємо.</p></div>
+          <div class="info-card"><span class="info-ico">📦</span><h3>При отриманні</h3><p>Оплата у відділенні перевізника готівкою або карткою після огляду посилки. Перевізник може брати комісію за переказ коштів.</p></div>
+          <div class="info-card"><span class="info-ico">🧾</span><h3>Підтвердження</h3><p>Після оформлення ти отримаєш номер замовлення, а менеджер зв'яжеться для підтвердження.</p></div>
+        </div>
+      </div>
+      <div class="info-panel" id="info-ship" hidden>
+        <div class="delivery-table" id="deliveryTable"></div>
+        <p class="info-note" id="freeShipNote"></p>
+      </div>
+      <div class="info-panel" id="info-return" hidden>
+        <div class="info-cards">
+          <div class="info-card"><span class="info-ico">↩</span><h3>14 днів на повернення</h3><p>Ти можеш повернути або обміняти непродовольчий товар протягом 14 днів після отримання.</p></div>
+          <div class="info-card"><span class="info-ico">🏷</span><h3>Умови</h3><p>Товар не був у використанні, збережено товарний вигляд, бирки та упаковку.</p></div>
+          <div class="info-card"><span class="info-ico">💬</span><h3>Як оформити</h3><p>Напиши нам із номером замовлення, і ми підкажемо, як відправити товар назад.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+      <div class="section-heading"><div><p class="eyebrow">ДУМКА ПОКУПЦІВ</p><h2>Відгуки<span>.</span></h2></div><div class="rating-summary" id="ratingSummary"></div></div>
+      <div class="reviews-layout">
+        <div class="review-list" id="reviewList"></div>
+        <form class="review-form" id="reviewForm" novalidate>
+          <h3>Залиш відгук</h3>
+          <label class="field"><span>Ім'я</span><input name="reviewName" maxlength="40" placeholder="Як тебе звати?"></label>
+          <label class="field"><span>Товар (необов'язково)</span><select name="reviewProduct" id="reviewProduct"></select></label>
+          <div class="field"><span>Оцінка</span>
+            <div class="stars-input" role="radiogroup" aria-label="Оцінка">
+              <input type="radio" id="st5" name="rating" value="5"><label for="st5" title="5">★</label>
+              <input type="radio" id="st4" name="rating" value="4"><label for="st4" title="4">★</label>
+              <input type="radio" id="st3" name="rating" value="3"><label for="st3" title="3">★</label>
+              <input type="radio" id="st2" name="rating" value="2"><label for="st2" title="2">★</label>
+              <input type="radio" id="st1" name="rating" value="1"><label for="st1" title="1">★</label>
+            </div>
+          </div>
+          <label class="field"><span>Відгук</span><textarea name="reviewText" rows="4" maxlength="600" placeholder="Розкажи про свій досвід (мінімум 10 символів)"></textarea></label>
+          <p class="form-error" id="reviewError" role="alert"></p>
+          <button class="button button-dark" type="submit">Опублікувати <span>↗</span></button>
+          <p class="form-note">Відгуки зберігаються локально — у цьому браузері.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="about-strip" id="about">
+      <div><span class="about-number">01</span><h3>Обирай рух</h3><p>Взуття й одяг для залу, вулиці та відпочинку.</p></div>
+      <div><span class="about-number">02</span><h3>Збирай комплект</h3><p>Підбирай речі різних брендів в одному місці — або довірся ШІ-стилісту.</p></div>
+      <div><span class="about-number">03</span><h3>Будь на маршруті</h3><p>Особистий кабінет, обране й історія замовлень завжди під рукою.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="wordmark" href="#top">VIOLENT<span>_</span>SHOP</a><span>SPORT · STREET · OUTDOOR</span><a href="#top">Нагору ↑</a></footer>
+
+  <!-- Кошик -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Кошик" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow">ТВІЙ ВИБІР</p><h2>Кошик<span>.</span></h2></div><button id="closeCart" class="icon-button" type="button" aria-label="Закрити кошик">×</button></div>
+    <div class="free-ship" id="freeShip"></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom"><div class="cart-total"><span>Разом</span><strong id="cartTotal">0 ₴</strong></div><button id="checkoutButton" class="button button-dark checkout-button" type="button">Оформити замовлення <span>↗</span></button><p class="checkout-note">Оформлення проходить на сайті: заповни коротку форму й обери доставку та оплату.</p></div>
+  </aside>
+
+  <!-- Особистий кабінет -->
+  <div class="modal" id="accountModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="icon-button modal-close" type="button" data-close aria-label="Закрити">×</button>
+
+      <div id="authView">
+        <p class="eyebrow">ЛОКАЛЬНИЙ КАБІНЕТ</p>
+        <h2 id="accountTitle">Вхід<span>.</span></h2>
+        <div class="seg" id="authTabs"><button type="button" class="active" data-auth="login">Вхід</button><button type="button" data-auth="register">Реєстрація</button></div>
+        <form id="loginForm" novalidate>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          <label class="field"><span>Пароль</span><input name="password" type="password" autocomplete="current-password"></label>
+          <p class="form-error" id="loginError" role="alert"></p>
+          <button class="button button-dark wide" type="submit">Увійти <span>↗</span></button>
+        </form>
+        <form id="registerForm" novalidate hidden>
+          <label class="field"><span>Ім'я</span><input name="fullName" autocomplete="name" placeholder="Ім'я та прізвище"></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          <div class="field-row">
+            <label class="field"><span>Пароль</span><input name="password" type="password" autocomplete="new-password" placeholder="мін. 6 символів"></label>
+            <label class="field"><span>Ще раз</span><input name="password2" type="password" autocomplete="new-password"></label>
+          </div>
+          <p class="form-error" id="registerError" role="alert"></p>
+          <button class="button button-dark wide" type="submit">Створити кабінет <span>↗</span></button>
+        </form>
+        <p class="form-note">Кабінет працює локально: дані зберігаються лише в цьому браузері й нікуди не передаються.</p>
+      </div>
+
+      <div id="cabinetView" hidden>
+        <p class="eyebrow">ОСОБИСТИЙ КАБІНЕТ</p>
+        <h2>Привіт, <span class="cab-name" id="cabName"></span><span>.</span></h2>
+        <div class="seg" id="cabTabs"><button type="button" class="active" data-cab="profile">Профіль</button><button type="button" data-cab="orders">Замовлення</button><button type="button" data-cab="favs">Обране</button></div>
+        <div class="cab-panel" id="cab-profile">
+          <form id="profileForm" novalidate>
+            <label class="field"><span>Ім'я</span><input name="fullName"></label>
+            <label class="field"><span>Email</span><input name="email" disabled></label>
+            <div class="field-row">
+              <label class="field"><span>Телефон</span><input name="phone" type="tel" placeholder="+380 __ ___ __ __"></label>
+              <label class="field"><span>Місто</span><input name="city"></label>
+            </div>
+            <p class="form-error" id="profileMsg" role="status"></p>
+            <div class="btn-row"><button class="button button-dark" type="submit">Зберегти</button><button class="button button-ghost-dark" type="button" id="logoutBtn">Вийти</button></div>
+            <button class="link-danger" type="button" id="deleteAccount">Видалити кабінет</button>
+          </form>
+        </div>
+        <div class="cab-panel" id="cab-orders" hidden></div>
+        <div class="cab-panel" id="cab-favs" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Оформлення замовлення -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box modal-wide" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="icon-button modal-close" type="button" data-close aria-label="Закрити">×</button>
+      <div id="checkoutFormView">
+        <p class="eyebrow">ОФОРМЛЕННЯ</p>
+        <h2 id="checkoutTitle">Замовлення<span>.</span></h2>
+        <div class="checkout-layout">
+          <form id="checkoutForm" novalidate>
+            <h3 class="form-step">1. Контакти</h3>
+            <div class="field-row">
+              <label class="field"><span>Ім'я та прізвище *</span><input name="fullName" autocomplete="name"></label>
+              <label class="field"><span>Телефон *</span><input name="phone" type="tel" autocomplete="tel" placeholder="+380 __ ___ __ __"></label>
+            </div>
+            <label class="field"><span>Email *</span><input name="email" type="email" autocomplete="email"></label>
+            <h3 class="form-step">2. Доставка</h3>
+            <div class="opts" id="deliveryOptions"></div>
+            <div class="field-row">
+              <label class="field"><span>Місто *</span><input name="city" autocomplete="address-level2"></label>
+              <label class="field" id="addressField"><span id="addressLabel">Відділення *</span><input name="address"></label>
+            </div>
+            <h3 class="form-step">3. Оплата</h3>
+            <div class="opts" id="paymentOptions"></div>
+            <label class="field"><span>Коментар до замовлення</span><textarea name="comment" rows="2" maxlength="300" placeholder="Розмір, побажання, зручний час дзвінка…"></textarea></label>
+            <label class="check"><input type="checkbox" name="agree"> <span>Погоджуюсь з умовами доставки та повернення, даю згоду на обробку контактних даних для виконання замовлення *</span></label>
+            <p class="form-error" id="checkoutError" role="alert"></p>
+            <button class="button button-lime wide" id="checkoutSubmit" type="submit">Підтвердити замовлення <span>↗</span></button>
+          </form>
+          <aside class="checkout-summary" aria-label="Ваше замовлення">
+            <h3>Ваше замовлення</h3>
+            <div id="checkoutItems"></div>
+            <div class="sum-row"><span>Товари</span><b id="sumSub"></b></div>
+            <div class="sum-row"><span>Доставка</span><b id="sumFee"></b></div>
+            <div class="sum-row sum-total"><span>До сплати</span><b id="sumTotal"></b></div>
+          </aside>
+        </div>
+      </div>
+      <div id="checkoutDone" hidden>
+        <p class="eyebrow">ГОТОВО</p>
+        <h2>Дякуємо<span>!</span></h2>
+        <p class="done-text" id="doneText"></p>
+        <div class="btn-row"><button class="button button-dark" type="button" id="doneClose">Продовжити покупки</button><button class="button button-ghost-dark" type="button" id="doneOrders">Мої замовлення</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ШІ-асистент -->
+  <button class="assistant-fab" id="assistantFab" type="button" aria-label="Відкрити ШІ-стиліста" aria-expanded="false"><span>✦</span><b>ШІ-стиліст</b></button>
+  <section class="assistant-panel" id="assistantPanel" aria-label="ШІ-стиліст" aria-hidden="true">
+    <header><div><strong>✦ ШІ-стиліст</strong><small>Підбираю одяг і взуття під твої задачі</small></div><div class="ai-head-btns"><button type="button" id="aiReset" aria-label="Почати знову" title="Почати знову">↺</button><button type="button" id="aiClose" aria-label="Закрити">×</button></div></header>
+    <div class="ai-messages" id="aiMessages"></div>
+    <div class="ai-chips" id="aiChips"></div>
+    <form class="ai-form" id="aiForm" autocomplete="off"><input id="aiInput" placeholder="Напр.: кросівки для бігу до 5000 грн" aria-label="Повідомлення"><button type="submit" aria-label="Надіслати">↗</button></form>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
